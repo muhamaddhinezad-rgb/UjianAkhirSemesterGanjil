@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Projek Ujian</title>
+</head>
+<body>
+
+<script>
+let jumlahPembeli = 2;
+let hargaBuku = 5000;
+
+let dataTransaksi = [];
+let totalPendapatan = 0;
+let diskonKecil = 0;
+let diskonBesar = 0;
+
+for (let i = 1; i <= jumlahPembeli; i++) {
+	console.log(`Pembeli ke-${i} `);
+
+	let nama = prompt("Nama Pembeli:");
+	let jumlahBuku = Number(prompt("Jumlah Buku yang dibeli oleh " + nama));
+
+	let totalHarga = jumlahBuku * hargaBuku;
+	let diskon = 0;
+	let jenisDiskon = "Tidak Ada";
+
+	if (jumlahBuku <= 100) {
+		diskon = 0;
+	}
+	else if (jumlahBuku <= 200) {
+		let d1 = 100 * hargaBuku * 0.05;
+		let d2 = (jumlahBuku - 100) * hargaBuku * 0.15;
+		diskon = d1 + d2;
+		jenisDiskon = "Diskon Kecil";
+		diskonKecil++;
+	}
+	else {
+		let d1 = 100 * hargaBuku * 0.07;
+		let d2 = 100 * hargaBuku * 0.17;
+		let d3 = (jumlahBuku - 200) * hargaBuku * 0.27;
+		diskon = d1 + d2 + d3;
+		jenisDiskon = "Diskon Besar";
+		diskonBesar++;
+	}
+
+	let totalAkhir = totalHarga - diskon;
+	totalPendapatan += totalAkhir;
+
+	dataTransaksi.push({
+		no: i,
+		jumlahBuku: jumlahBuku,
+		jenisDiskon: jenisDiskon,
+		total: totalAkhir
+	});
+}
+
+console.log("========== TABEL TRANSAKSI ==========");
+console.log("Pembeli | Jumlah Buku | Jenis Diskon | Total Barang");
+
+for (let data of dataTransaksi) {
+	console.log(
+		`${data.no} | ${data.jumlahBuku} | ${data.jenisDiskon} | ${data.total}`
+	);
+}
+
+console.log("========== REKAPAN ==========");
+console.log(`Total Pendapatan      : Rp ${totalPendapatan}`);
+console.log(`Rata-rata per Pembeli : Rp ${totalPendapatan / jumlahPembeli}`);
+console.log(`Pembeli Diskon Kecil  : ${diskonKecil}`);
+console.log(`Pembeli Diskon Besar  : ${diskonBesar}`);
+</script>
+
+</body>
+</html>
